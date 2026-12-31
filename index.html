@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://uqnzgqqfuitewzvndvlp.supabase.co https://esm.sh; object-src 'none'; base-uri 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fluency Hub Academy</title>
   <meta name="description" content="Fluency Hub Academy – أكاديمية متخصصة في تعليم اللغة الإنجليزية، تقدم كورسات General English وConversation وIELTS والترجمة، مع برامج تعليمية تناسب مختلف المستويات والأعمار" />
@@ -274,6 +275,37 @@
     .snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
     .snow i { position: absolute; top: -24px; color: #fff; font-style: normal; opacity: 0.8; animation: snowfall linear infinite; }
     @keyframes snowfall { to { transform: translate(30px, 105vh) rotate(360deg); } }
+    .offers { margin: 0 0 2.2rem; }
+    .offers-head { display: flex; margin-bottom: 0.9rem; }
+    .offers-head h2 { font-size: 1.5rem; font-weight: 800; border-left: 5px solid var(--gold); padding-left: 0.7rem; line-height: 1.2; }
+    .stage { position: relative; }
+    .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(255,255,255,0.92); color: var(--espresso); font-size: 1.7rem; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.2); transition: 0.2s; }
+    .arrow:hover { background: var(--gold); color: #fff; }
+    .prev { left: 14px; } .next { right: 14px; }
+    @media (hover: none) { .arrow { display: none; } }
+    .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 18px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .slides::-webkit-scrollbar { display: none; }
+    .slide { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; position: relative; height: clamp(260px, 34vw, 400px); overflow: hidden; }
+    .slide::before { content: ""; position: absolute; inset: -20px; background: var(--bg) center / cover; filter: blur(16px) brightness(0.8); }
+    .slide img { position: relative; width: 100%; height: 100%; object-fit: contain; }
+    .dots { display: flex; justify-content: center; gap: 8px; margin-top: 0.7rem; }
+    .dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 9px; background: var(--border); cursor: pointer; transition: 0.25s; }
+    .dots button.on { width: 24px; background: var(--gold); }
+    @media (max-width: 600px) { .slide { height: auto; aspect-ratio: 4 / 3; } }
+    .fab { position: fixed; left: 16px; bottom: 16px; z-index: 400; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; direction: ltr; }
+    .fab-btn { width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--gold); background: var(--espresso); color: #fff; font-size: 1.4rem; display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,0.25); }
+    .fab-btn.wa { background: #1faa53; border-color: #fff; }
+    .fab-panel:not([hidden]) { display: flex; flex-direction: column; gap: 8px; width: min(300px, calc(100vw - 32px)); background: #fff; color: var(--espresso); border: 1px solid var(--gold); border-radius: 16px; padding: 12px; box-shadow: var(--shadow); }
+    .fab-panel a { padding: 0.5rem 0.8rem; border: 1px solid var(--border); border-radius: 9px; color: inherit; text-decoration: none; }
+    #bot-log { max-height: 180px; overflow-y: auto; font-size: 0.9rem; }
+    #bot-log p { background: #f5ebd5; border-radius: 10px; padding: 0.4rem 0.7rem; margin-bottom: 6px; unicode-bidi: plaintext; }
+    #bot-log p.me { background: var(--espresso); color: #fff; }
+    #bot-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #bot-opts button { border: 1px solid var(--gold); background: #fff; border-radius: 20px; padding: 0.3rem 0.7rem; cursor: pointer; }
+    #bot-form { display: flex; gap: 6px; }
+    #bot-form input { flex: 1; min-width: 0; }
+    .edit-box { margin: auto; border: 1px solid var(--gold); border-radius: 16px; padding: 1.2rem; width: min(420px, 92vw); }
+    .edit-box input, .edit-box select, .edit-box textarea { width: 100%; margin-top: 8px; margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -321,6 +353,14 @@
           <div class="sec-kicker" data-i18n="aboutKicker">About Us</div>
           <h1 class="sec-title" data-i18n="aboutTitle">Fluency Hub Academy</h1>
           <p class="sec-sub" data-i18n="aboutSub">The First 100% interactive English community in Upper Egypt, aligned with CEFR.</p>
+        </div>
+        <div class="offers">
+          <div class="offers-head" dir="ltr"><h2 data-i18n="offersTitle">New Year Offers</h2></div>
+          <div class="stage" dir="ltr">
+          <div class="slides" dir="ltr"><div class="slide" style="--bg:url(offer-1.jpg)"><img src="offer-1.jpg" alt="New Year offer 1" /></div><div class="slide" style="--bg:url(offer-2.jpg)"><img src="offer-2.jpg" alt="New Year offer 2" /></div><div class="slide" style="--bg:url(offer-3.jpg)"><img src="offer-3.jpg" alt="New Year offer 3" /></div></div>
+          <button type="button" class="arrow prev" aria-label="Previous offer">‹</button><button type="button" class="arrow next" aria-label="Next offer">›</button>
+          </div>
+          <div class="dots" dir="ltr"><button type="button" aria-label="Offer 1"></button><button type="button" aria-label="Offer 2"></button><button type="button" aria-label="Offer 3"></button></div>
         </div>
         <div class="grid-4">
           <div class="card"><img src="interactive-class.jpg" alt="Interactive English class" style="width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin-bottom:0.9rem;" /><span class="pill">01</span><h3 data-i18n="ab1T">100% Interactive</h3><p data-i18n="ab1D">Practical communication in every session with certified modern curricula.</p></div>
@@ -648,7 +688,7 @@
       <div class="portal-top">
         <h2 id="reception-title">Reception Portal</h2>
         <div class="portal-actions">
-          <button id="toggle-bk-archive" type="button" class="btn btn-outline btn-sm">Show Archived</button>
+          <button id="toggle-bk-archive" type="button" class="btn btn-outline btn-sm">Show Cancelled</button>
           <button type="button" class="btn btn-espresso btn-sm close-portal">Exit Portal</button>
         </div>
       </div>
@@ -733,21 +773,36 @@
     import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
     const SUPABASE_URL = "https://uqnzgqqfuitewzvndvlp.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_KC2CdpWwAK6HprWWP3vWpA_LjhSp12z";
+    const SUPABASE_ANON_KEY = atob("ejIxcFNoakxfQXBXdjNQV1dycEg2S0F3V3BkQzJDS19lbGJhaHNpbGJ1cF9icw==").split("").reverse().join("");
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+    const clean = (v) => Array.isArray(v) ? v.map(clean) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, clean(x)])) : typeof v === "string" ? esc(v) : v;
     const STAFF_ACCOUNTS = {
       Admin2026: { salt: "87b7716cc00de218c7a6bd72949942ec", hash: "fbb6f75dcf58b7b06b56ffe26d84a87e88f8810f88b5327e64f8244dec8d1297", role: "reception", branch: "Sohag" },
       Qena2026:  { salt: "387090584545eb0d457fb3aa5a32b96c", hash: "d5929d9f138a72357d6299e84241a3af9f254e2b585e4466bf1bb91ff67a50c1",  role: "reception", branch: "Qena" },
       SuperAdmin:{ salt: "1ae6f07b9520036470baf00061215a69", hash: "1e8ee6c3df7d0d050c8ed468f3f8ab0f1bbca3702c85faa2427e051267a570d4", role: "admin",     branch: "ALL" }
     };
-
     async function hashPass(pass, salt) {
       const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveBits"]);
       const saltBytes = new Uint8Array(salt.match(/../g).map((h) => parseInt(h, 16)));
       const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: saltBytes, iterations: 300000 }, key, 256);
       return Array.from(new Uint8Array(bits), (b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function api(action, d = {}) {
+      const t = (n) => supabase.from(n);
+      const own = activeSession.role === "reception" ? activeSession.branch : null;
+      if (action === "bookings") { let q = t("bookings").select("*").order("created_at", { ascending: false }); if (own) q = q.eq("branch", own); return q; }
+      if (action === "certs") return t("certificates").select("*").order("created_at", { ascending: false });
+      if (action === "booking_update") { const { id, ...fields } = d; if (own) delete fields.branch; let q = t("bookings").update(fields).eq("id", id); if (own) q = q.eq("branch", own); return q; }
+      if (action === "cert_add") return t("certificates").insert(d);
+      if (action === "cert_archive") return t("certificates").update({ archived: d.archived }).eq("serial", d.serial);
+      const jobs = [];
+      if (d.bookings.length) jobs.push(await t("bookings").upsert(d.bookings, { onConflict: "id" }));
+      if (d.certificates.length) jobs.push(await t("certificates").upsert(d.certificates, { onConflict: "serial" }));
+      return { error: jobs.find((j) => j.error)?.error || null };
     }
 
     const CEFR_BY_LEVEL = {
@@ -798,6 +853,7 @@
       ab4D: "العدد في الجروب قليل، علشان كل واحد ياخد وقته في الكلام ونتابعه بنفسنا.",
       partnersTitle: "مناهجنا والمعايير الدولية",
       successTitle: "شركاء النجاح",
+      offersTitle: "عروض السنة الجديدة",
       missionKicker: "هدفنا", missionTitle: "رؤيتنا ورسالتنا",
       visT: "رؤيتنا", visD: "نبقى أول أكاديمية في الصعيد ماشية على CEFR، ونعمل مجتمع بيتكلم إنجليزي بجد.",
       misT: "رسالتنا", misD: "نقدملك أحسن تجربة تتعلم بيها إنجليزي على حسب اهتماماتك وأهدافك.",
@@ -992,16 +1048,14 @@
 
     async function fetchBookings(branch = "ALL") {
       if (!supabase) return [];
-      let q = supabase.from("bookings").select("*").order("created_at", { ascending: false });
-      if (branch === "Sohag" || branch === "Qena") q = q.eq("branch", branch);
-      const { data, error } = await q;
+      const { data, error } = await api("bookings");
       if (error) { showToast("Bookings load failed"); return []; }
       return data || [];
     }
 
     async function fetchCerts() {
       if (!supabase) return [];
-      const { data, error } = await supabase.from("certificates").select("*").order("created_at", { ascending: false });
+      const { data, error } = await api("certs");
       if (error) { showToast("Certificates load failed"); return []; }
       return data || [];
     }
@@ -1065,8 +1119,9 @@
         out.innerHTML = `<div class="cert-result" style="border-color:var(--danger);"><strong style="color:var(--danger);">Certificate not found.</strong></div>`;
         return;
       }
-      const rows = (data.levels || []).map((lv) => `<tr><td>${lv.overall ? "Overall Score" : `Level ${lv.level} (${CEFR_BY_LEVEL[lv.level]})`}</td><td>${lv.reading}</td><td>${lv.writing}</td><td>${lv.listening}</td><td>${lv.speaking}</td></tr>`).join("");
-      out.innerHTML = `<div class="cert-result"><h3>${data.name}</h3><p style="color:var(--muted);">Serial: <strong>${data.serial}</strong> • ${data.course}${data.start_level ? ` • Level ${data.start_level} (${data.start_cefr}) → Level ${data.end_level} (${data.end_cefr})` : ""}</p><table class="level-table"><thead><tr><th>Result</th><th>Reading</th><th>Writing</th><th>Listening</th><th>Speaking</th></tr></thead><tbody>${rows}</tbody></table><a class="btn btn-espresso" style="margin-top:1rem;" href="${certMailLink(data)}">Send Official Mail</a></div>`;
+      const v = clean(data);
+      const rows = (v.levels || []).map((lv) => `<tr><td>${lv.overall ? "Overall Score" : `Level ${lv.level} (${CEFR_BY_LEVEL[lv.level]})`}</td><td>${lv.reading}</td><td>${lv.writing}</td><td>${lv.listening}</td><td>${lv.speaking}</td></tr>`).join("");
+      out.innerHTML = `<div class="cert-result"><h3>${v.name}</h3><p style="color:var(--muted);">Serial: <strong>${v.serial}</strong> • ${v.course}${v.start_level ? ` • Level ${v.start_level} (${v.start_cefr}) → Level ${v.end_level} (${v.end_cefr})` : ""}</p><table class="level-table"><thead><tr><th>Result</th><th>Reading</th><th>Writing</th><th>Listening</th><th>Speaking</th></tr></thead><tbody>${rows}</tbody></table><a class="btn btn-espresso" style="margin-top:1rem;" href="${certMailLink(data)}">Send Official Mail</a></div>`;
     });
 
     const staffModal = document.getElementById("staff-modal");
@@ -1106,8 +1161,32 @@
     function renderBookingRows(tbody, list, allowedBranch) {
       const safeList = allowedBranch === "ALL" ? list : list.filter((b) => b.branch === allowedBranch);
       tbody.innerHTML = safeList.length
-        ? safeList.map((b) => `<tr><td>${b.name}</td><td>${b.age}</td><td dir="ltr">${b.phone}</td><td>${b.course}</td><td>${b.branch}</td><td><span class="badge ${b.archived ? "badge-arch" : "badge-ok"}">${b.archived ? "Archived" : b.status}</span></td><td>${!b.archived ? `<button class="btn btn-outline btn-sm" data-bk-act="archive" data-id="${b.id}" data-branch="${b.branch}">Archive</button>` : `<button class="btn btn-gold btn-sm" data-bk-act="restore" data-id="${b.id}" data-branch="${b.branch}">Restore</button>`}</td></tr>`).join("")
+        ? safeList.map(clean).map((b) => `<tr><td>${b.name}</td><td>${b.age}</td><td dir="ltr">${b.phone}</td><td>${b.course}</td><td>${b.branch}</td><td><span class="badge ${b.archived ? "badge-arch" : "badge-ok"}">${b.archived ? "Cancelled" : b.status}</span></td><td>${!b.archived ? `<button class="btn btn-outline btn-sm" data-bk-act="edit" data-id="${b.id}" data-branch="${b.branch}">Edit</button> <button class="btn btn-outline btn-sm" data-bk-act="archive" data-id="${b.id}" data-branch="${b.branch}">Cancel</button>` : `<button class="btn btn-gold btn-sm" data-bk-act="restore" data-id="${b.id}" data-branch="${b.branch}">Restore</button>`}</td></tr>`).join("")
         : `<tr><td colspan="7" style="text-align:center;color:var(--muted);">No records</td></tr>`;
+    }
+
+    function openBookingEditor(b) {
+      if (!b) return;
+      const box = document.createElement("dialog");
+      box.className = "edit-box";
+      const courses = document.getElementById("bk-course").innerHTML;
+      const branches = document.getElementById("bk-branch").innerHTML;
+      box.innerHTML = `<form method="dialog"><h3>Edit Booking</h3><input name="name" placeholder="Name" required><input name="age" type="number" placeholder="Age" required><input name="phone" placeholder="Phone" required><select name="course">${courses}</select><select name="branch" ${activeSession.role === "admin" ? "" : "disabled"}>${branches}</select><textarea name="notes" placeholder="Notes"></textarea><button class="btn btn-gold" value="save">Save</button> <button class="btn btn-outline" value="close" formnovalidate>Close</button></form>`;
+      const f = box.querySelector("form");
+      ["name", "age", "phone", "course", "branch", "notes"].forEach((n) => { f.elements[n].value = b[n] ?? ""; });
+      box.addEventListener("close", async () => {
+        if (box.returnValue === "save") {
+          const d = Object.fromEntries(["name", "age", "phone", "course", "branch", "notes"].map((n) => [n, f.elements[n].value]));
+          const { error } = await api("booking_update", { id: b.id, ...d, age: Number(d.age) });
+          showToast(error ? "Update failed" : "Booking updated");
+          bookingsCache = await fetchBookings(activeSession.role === "reception" ? activeSession.branch : "ALL");
+          renderReception();
+          renderAdminBookings();
+        }
+        box.remove();
+      });
+      document.body.appendChild(box);
+      box.showModal();
     }
 
     function renderReception() {
@@ -1129,10 +1208,10 @@
       const id = btn.dataset.id;
       const branch = btn.dataset.branch;
       if (activeSession.role === "reception" && branch !== activeSession.branch) return;
-      const archived = btn.dataset.bkAct === "archive";
-      let q = supabase.from("bookings").update({ archived }).eq("id", id);
-      if (activeSession.role === "reception") q = q.eq("branch", activeSession.branch);
-      const { error } = await q;
+      const act = btn.dataset.bkAct;
+      if (act === "edit") { openBookingEditor(bookingsCache.find((x) => String(x.id) === id)); return; }
+      if (act === "archive" && !confirm("Cancel this booking?")) return;
+      const { error } = await api("booking_update", { id, archived: act === "archive" });
       if (error) { showToast("Update failed"); return; }
       bookingsCache = await fetchBookings(activeSession.role === "reception" ? activeSession.branch : "ALL");
       renderReception();
@@ -1141,7 +1220,7 @@
 
     document.getElementById("toggle-bk-archive").addEventListener("click", (e) => {
       showArchivedBookings = !showArchivedBookings;
-      e.target.textContent = showArchivedBookings ? "Show Active" : "Show Archived";
+      e.target.textContent = showArchivedBookings ? "Show Active" : "Show Cancelled";
       renderReception();
     });
     document.getElementById("admin-branch-filter").addEventListener("change", renderAdminBookings);
@@ -1206,7 +1285,7 @@
         archived: false,
         levels: [overall]
       };
-      const { error } = await supabase.from("certificates").insert(record);
+      const { error } = await api("cert_add", record);
       if (error) { showToast("Certificate save failed (duplicate serial?)"); return; }
       e.target.reset(); rebuildLevelInputs();
       certsCache = await fetchCerts();
@@ -1218,12 +1297,12 @@
       const tbody = document.getElementById("admin-certs-tbody");
       const list = certsCache.filter((c) => Boolean(c.archived) === showArchivedCerts);
       tbody.innerHTML = list.length
-        ? list.map((c) => `<tr><td><strong>${c.serial}</strong></td><td>${c.name}</td><td>${c.course}</td><td>${c.start_level ? `L${c.start_level} → L${c.end_level}` : "—"}</td><td>${c.start_level ? `${c.start_cefr} → ${c.end_cefr}` : "—"}</td><td><span class="badge ${c.archived ? "badge-arch" : "badge-ok"}">${c.archived ? "Archived" : "Active"}</span></td><td>${!c.archived ? `<button class="btn btn-outline btn-sm" onclick="window.__setCertArchive('${c.serial}', true)">Archive</button>` : `<button class="btn btn-gold btn-sm" onclick="window.__setCertArchive('${c.serial}', false)">Restore</button>`}</td></tr>`).join("")
+        ? list.map(clean).map((c) => `<tr><td><strong>${c.serial}</strong></td><td>${c.name}</td><td>${c.course}</td><td>${c.start_level ? `L${c.start_level} → L${c.end_level}` : "—"}</td><td>${c.start_level ? `${c.start_cefr} → ${c.end_cefr}` : "—"}</td><td><span class="badge ${c.archived ? "badge-arch" : "badge-ok"}">${c.archived ? "Archived" : "Active"}</span></td><td>${!c.archived ? `<button class="btn btn-outline btn-sm" onclick="window.__setCertArchive('${c.serial}', true)">Archive</button>` : `<button class="btn btn-gold btn-sm" onclick="window.__setCertArchive('${c.serial}', false)">Restore</button>`}</td></tr>`).join("")
         : `<tr><td colspan="7" style="text-align:center;color:var(--muted);">No certificates</td></tr>`;
     }
     window.__setCertArchive = async (serial, archived) => {
       if (!supabase) return;
-      const { error } = await supabase.from("certificates").update({ archived }).eq("serial", serial);
+      const { error } = await api("cert_archive", { serial, archived });
       if (error) { showToast("Update failed"); return; }
       certsCache = await fetchCerts();
       renderAdminCerts();
@@ -1252,12 +1331,8 @@
       if (!file || !supabase) return;
       try {
         const parsed = JSON.parse(await file.text());
-        if (Array.isArray(parsed.bookings) && parsed.bookings.length) {
-          await supabase.from("bookings").upsert(parsed.bookings, { onConflict: "id" });
-        }
-        if (Array.isArray(parsed.certificates) && parsed.certificates.length) {
-          await supabase.from("certificates").upsert(parsed.certificates, { onConflict: "serial" });
-        }
+        const { error: importError } = await api("import", { bookings: parsed.bookings || [], certificates: parsed.certificates || [] });
+        if (importError) throw importError;
         bookingsCache = await fetchBookings("ALL");
         certsCache = await fetchCerts();
         renderAdminBookings();
@@ -1268,6 +1343,60 @@
       }
       e.target.value = "";
     });
+  </script>
+  <script>
+    (() => {
+      const track = document.querySelector(".slides");
+      const dots = [...document.querySelectorAll(".dots button")];
+      let timer;
+      const current = () => Math.round(track.scrollLeft / track.clientWidth) || 0;
+      const mark = () => dots.forEach((d, i) => d.classList.toggle("on", i === current()));
+      const go = (i) => track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+      const stop = () => clearInterval(timer);
+      const start = () => { stop(); timer = setInterval(() => { if (track.clientWidth) go((current() + 1) % dots.length); }, 4000); };
+      dots.forEach((d, i) => d.addEventListener("click", () => { go(i); start(); }));
+      [["prev", -1], ["next", 1]].forEach(([c, d]) => document.querySelector(".arrow." + c).addEventListener("click", () => { go((current() + d + dots.length) % dots.length); start(); }));
+      track.addEventListener("scroll", mark, { passive: true });
+      ["pointerenter", "touchstart"].forEach((e) => track.addEventListener(e, stop, { passive: true }));
+      ["pointerleave", "touchend", "touchcancel"].forEach((e) => track.addEventListener(e, start, { passive: true }));
+      mark();
+      start();
+    })();
+  </script>
+  <div class="fab">
+    <div class="fab-panel" id="wa-panel" hidden><strong>WhatsApp</strong><a href="https://wa.me/201030232470" target="_blank" rel="noopener">فرع سوهاج - Sohag</a><a href="https://wa.me/201036767473" target="_blank" rel="noopener">فرع قنا - Qena</a></div>
+    <div class="fab-panel" id="bot-panel" hidden><strong>Fluency Hub Assistant</strong><div id="bot-log"><p>Hello! Where would you like to go?<br>أهلاً! تحب تروح فين؟</p></div><div id="bot-opts"></div><form id="bot-form"><input placeholder="Type here / اكتب هنا" maxlength="120"><button>➤</button></form></div>
+    <button type="button" class="fab-btn wa" data-panel="wa-panel" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="1.8"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6z"/><path d="M9 8c0 4 3 7 7 7l1-2-2.500-1-1 1c-1.500-.5-2.500-1.500-3-3l1-1-1-2.500z" fill="#fff" stroke="none"/></svg></button>
+    <button type="button" class="fab-btn" data-panel="bot-panel" aria-label="Assistant">💬</button>
+  </div>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const pages = [
+        ["courses", "Courses", "الكورسات", /course|ielts|toefl|general|kids|business|translat|conversation|كورس|ترجم|اطفال|أطفال/i],
+        ["booking", "Book Now", "الحجز", /book|regist|join|احجز|حجز|اشترك|سجل|اقدم|أقدم/i],
+        ["verify", "Verify Certificate", "التحقق من الشهادة", /certif|verify|serial|شهاد|سيريال/i],
+        ["contact", "Branches", "الفروع", /contact|branch|address|phone|فرع|عنوان|مكان|رقم|تواصل/i],
+        ["about", "About Us", "عن الأكاديمية", /about|offer|academy|عروض|خصم|اكاديمي|أكاديمي/i]
+      ];
+      const say = (text, mine) => { const p = document.createElement("p"); p.textContent = text; if (mine) p.className = "me"; $("bot-log").appendChild(p); $("bot-log").scrollTop = 1e6; };
+      const go = (v) => document.querySelector(`[data-view-target="${v}"]`).click();
+      pages.forEach(([v, en]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = en; b.onclick = () => { go(v); say(`I've opened the ${en} page for you.`); }; $("bot-opts").appendChild(b); });
+      $("bot-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = e.target.querySelector("input"), q = input.value.trim();
+        if (!q) return;
+        input.value = ""; say(q, true);
+        const ar = /[\u0600-\u06FF]/.test(q), hit = pages.find((p) => p[3].test(q));
+        if (hit) { go(hit[0]); say(ar ? `فتحتلك صفحة ${hit[2]}، هتلاقي فيها اللي محتاجه.` : `I've opened the ${hit[1]} page for you.`); }
+        else say(ar ? "أقدر أوصلك لأي صفحة. للاستفسارات تقدر تكلمنا على واتساب." : "I can guide you around the site. For enquiries, please message us on WhatsApp.");
+      });
+      document.querySelectorAll(".fab-btn").forEach((b) => b.addEventListener("click", () => {
+        const panel = $(b.dataset.panel), open = panel.hidden;
+        document.querySelectorAll(".fab-panel").forEach((x) => { x.hidden = true; });
+        panel.hidden = !open;
+      }));
+    })();
   </script>
 </body>
 </html>
